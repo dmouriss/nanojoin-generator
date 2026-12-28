@@ -88,16 +88,12 @@ unsigned char findPrefix(vertextype* code, int length) {
 }
 
 void freeNode(struct prefixelement *element) {
-	if (element->child == NULL && element->next == NULL) {
-		free(element);
-	} else if (element->next == NULL) {
-		freeNode(element->child);
-		free(element);
-	} else {
-		freeNode(element->next);
-		freeNode(element->child);
-		free(element);
+	if (element == NULL) {
+		return;
 	}
+	freeNode(element->next);
+	freeNode(element->child);
+	free(element);
 }
 
 void addPrefix(vertextype* code, int length) {
